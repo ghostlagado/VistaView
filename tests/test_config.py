@@ -29,7 +29,7 @@ def test_valores_de_escada_tem_padrao_seguro(monkeypatch):
     monkeypatch.delenv("DEBUG", raising=False)
     env = Settings.from_env()
     assert env.debug is False
-    assert env.host == "0.0.0.0"
+    assert env.host == "127.0.0.1"
     monkeypatch.setenv("PORT", "80x2")
     assert Settings.from_env().port == 8092
     assert _flag("PORT") is False

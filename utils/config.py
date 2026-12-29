@@ -72,6 +72,7 @@ class Settings:
     cotacoes_simbolos: str = "GGPS3"
     cotacoes_segundos: int = 300
     cotacoes_velho_min: int = 15
+    cors_origins: tuple[str, ...] = ("*",)
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -88,8 +89,9 @@ class Settings:
         esquema = getenv("VISTA_ESQUEMA", "").strip() or (
             "dw_vista.dbo" if uri.startswith("mssql") else ""
         )
+        cors = tuple(o.strip() for o in getenv("CORS_ORIGINS", "").split(",") if o.strip()) or ("*",)
         return cls(
-            host=getenv("HOST", "0.0.0.0"),
+            host=getenv("HOST", "127.0.0.1"),
             port=_inteiro("PORT", 8092),
             debug=_flag("DEBUG"),
             # Demonstração não tem login nem dado sensível, então uma chave descartável
@@ -108,6 +110,7 @@ class Settings:
             cotacoes_simbolos=getenv("COTACOES_SIMBOLOS", "GGPS3"),
             cotacoes_segundos=_inteiro("COTACOES_SEGUNDOS", 300),
             cotacoes_velho_min=_inteiro("COTACOES_VELHO_MIN", 15),
+            cors_origins=cors,
         )
 
     def validar(self) -> None:

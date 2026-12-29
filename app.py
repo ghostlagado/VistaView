@@ -22,7 +22,8 @@ def create_app(settings=SETTINGS):
     settings.validar()
 
     app = Flask(__name__)
-    CORS(app, allow_headers=["*"])
+    cors_origins = list(getattr(settings, "cors_origins", ("*",)))
+    CORS(app, origins=cors_origins, allow_headers=["*"])
     app.config["SECRET_KEY"] = settings.secret
     # Em demonstração nada consulta o banco, mas o SQLAlchemy exige uma URI para iniciar.
     app.config["SQLALCHEMY_DATABASE_URI"] = settings.db_uri or "sqlite:///:memory:"
@@ -82,7 +83,7 @@ def create_app(settings=SETTINGS):
         return dados
 
     # Uma instância por app (ver utils/socket.py).
-    socketio = criar_socketio()
+    socketio = criar_socketio(cors_origins=cors_origins)
     socketio.init_app(app)
     app.extensions["vista_socketio"] = socketio
 
