@@ -25,5 +25,3 @@ O VistaView reúne indicadores de tarefas, visitas e desempenho em um painel 16:
 ## Status
 
 Dashboard funcional com modo de demonstração. Os dados apresentados nesse modo são sintéticos.
-
-[Código-fonte](https://github.com/ghostlagado/VistaView)
